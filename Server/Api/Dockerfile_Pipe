@@ -1,0 +1,11 @@
+# Image of the CD pipelines (build/Build.Server.CD.cs). Build context: the repository root. The service is
+# published on the agent, which is authenticated to the gaeco feed; the image only copies out/Api.
+# The domain embeds 223p.ttl, schema-mapping.json and the symbol library, so no ontology files are copied.
+# Server/Api/Dockerfile stays the local build from source (secret nugetconfig).
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:80
+EXPOSE 80
+
+COPY out/Api .
+ENTRYPOINT ["dotnet", "Gaeco.Schema2Graph.Api.dll"]

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Gaeco.Graph.Contracts" Version="[0.9.5-dev.3]" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageReference Include="dotNetRdf.Core" Version="3.5.2" />
+    <PackageReference Include="dotNetRdf.Shacl" Version="3.5.2" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <!-- transitive of dotNetRdf.Core, which brings 1.4.0 (GHSA-pgww-w46g-26qg) -->
+    <PackageReference Include="AngleSharp" Version="1.11.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Events\Events.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The pinned ASHRAE 223P ontology (docs/developer/01-architecture.md): class check and SHACL shapes. -->
+    <EmbeddedResource Include="..\..\ontology\vendor\223p.ttl" LogicalName="Gaeco.Schema2Graph.Domain.223p.ttl" Link="S223\223p.ttl" />
+    <EmbeddedResource Include="..\..\ontology\schema-mapping.json" LogicalName="Gaeco.Schema2Graph.Domain.schema-mapping.json" Link="S223\schema-mapping.json" />
+    <EmbeddedResource Include="..\..\ontology\symbols\gaeco-rlt.drawio" LogicalName="Gaeco.Schema2Graph.Domain.gaeco-rlt.drawio" Link="S223\gaeco-rlt.drawio" />
+  </ItemGroup>
+
+</Project>

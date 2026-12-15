@@ -1,0 +1,118 @@
+<mxfile>
+  <diagram id="gaeco-rlt-lib" name="gaeco RLT – Symbolbibliothek">
+    <mxGraphModel arrows="1" connect="1" fold="1" grid="1" gridSize="10" guides="1" math="0" page="1" pageHeight="700" pageScale="1" pageWidth="1000" shadow="0" tooltips="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="&lt;b&gt;gaeco RLT – Symbolbibliothek (draw.io)&lt;/b&gt;&lt;br&gt;Symbole als Inline-Stencil (Style &lt;i&gt;shape=stencil(…)&lt;/i&gt;): kopieren und einfügen funktioniert ohne Bibliotheksimport. Zuordnung zur Zielsprache ASHRAE 223P (open223, Commit 6fdc11c)." vertex="1">
+          <mxGeometry as="geometry" height="50" width="900" x="40.0" y="20.0" />
+        </mxCell>
+        <mxCell id="lib_Erhitzer" parent="1" style="shape=stencil(nZNbcoMwDEVX498MwUk3kNJ9GKIUTcDyGOW5+oiK4ZUySfuney0dyVgYu2tKF8CkiXc1GPtp0jSLJfIdooTiX9TcJCpLlR+ddE2AgtU7u4gur0BPGo50hAvuuStBX0JEbk9tZuyuIO+lFsk3vSFFDr3kJFct6trcOrXaqg5CqoFlxnHWcAX0P87XMnj9PzCd+BW5Z90mjFdkpvBX8vo9ck7MVI/hEjx9/dwVx+9IJ79XHdt3XXqHN1ZjaDUnHyjCRGNV6bb0VcG1W9NGNZ1haYxppwr9KHPz28TDTEODWWcJ5vOJpT+JzR4=);" value="" vertex="1">
+          <mxGeometry as="geometry" height="44" width="28" x="56.0" y="93.0" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Erhitzer / Heizregister&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:HeatingCoil&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="110.0" y="95.0" />
+        </mxCell>
+        <mxCell id="lib_Kuehler" parent="1" style="shape=stencil(nVNbcoMwDDyNfzsEJ7lAmv70FIaoRRMjeYxJmttXVAyPtExo/rRr7a6whbGHpnIBTJ6Rq8HYV5Pn7y1UHqJUQl+V22YKK4X7HromQJmUu7iIrvCgJ02KfIYrnlIvQaogYupO7dHYQ8lEokWmZiBE5JCkJ/tSUR9z69HLTnEQpxqSzDjtGr8A6Yd5WzbePGfMbXrkPHjdZh6PnBOH/zpv1jkXnBLXU3Mpft1+4crzZ+SWTopj965L77BiNcaoe+cPjjDD6L1uy6AKrtuarqr5AktjzJM80qRz+9fE40xjwFPJ64P3q5OluL8ZofTvtMdv);" value="" vertex="1">
+          <mxGeometry as="geometry" height="44" width="28" x="376.0" y="93.0" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Kühlregister&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:CoolingCoil&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="430.0" y="95.0" />
+        </mxCell>
+        <mxCell id="lib_Filter" parent="1" style="shape=stencil(nVPLcsIwDPwaXzshpjO9U/gPJ6iNBkfyOOL197WrTF6UQnvTrrXrdaQYu+kaF8CUBbkWjH03ZblDLxBTkdizUutCYTOHrgtQi3InF9FVHvSkk8gHOONeeglSAxEln9qtsZuaiZIWmbqBSCKHlHqKi4r6a649enlVHJJTCznjtGt8ANI3s7tvvPqfMR/lkfPgdZ15PHIWDn91Xj3nXLEIt1PzVNx8/crVh8/IR9orjnmu9+bwxGqMVy2dPzjCDKP3ui2DKri8Nblq+QSTqb39kKPXeKRJ53qe+LfWhelN/jHMImUqlm9JlP5OdvsF);" value="" vertex="1">
+          <mxGeometry as="geometry" height="34" width="34" x="693.0" y="98.0" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Filter (Flussrichtung →, flipH für ←)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Filter&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="750.0" y="95.0" />
+        </mxCell>
+        <mxCell id="lib_Klappe" parent="1" style="shape=stencil(nVNBcsMgDHwN144NadJ7ml76CuyQWBOMGCBJ8/uCxdjGbSZpfbF2rV3JQjCx9Z20ivHKyF4x8c44/9TSJopH9koUrwh2BFcZSm9VG4i7SAey0Vnng8OTusI+ZAmYTjkI6avYMbFt0ZioBTR+JKJIgok51ReJcplbRi+vhG106lVQrsiafgDMwHzcN67/Z4zn8Mh59LoVHo+cA9q/OtfPOTcYAvZz8xj8mH4j29PR4dnsCbt0rvfO4YnVmEotnQ/oVIFBa9qWUWVl2poU9XhRUxu8aEOs55U0mFlm/VakrhY9TQUWlVMzLWp0UUvvQc+4qIZn7qO0ButnRTfl8WyKMa2LKRWt/zKBGCznFCm6qmL3DQ==);" value="" vertex="1">
+          <mxGeometry as="geometry" height="30" width="14" x="63.0" y="180.0" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Regelklappe&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Damper&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="110.0" y="175.0" />
+        </mxCell>
+        <mxCell id="lib_Ventilator" parent="1" style="shape=stencil(pZTBboMwDIafhusEpB3queseofdAvWE1xFHituvbLywRECZU1t3yO/b3y7GVTOxdKw1kZa5lB5l4y8ryCJpRSSbrhb+5hfA2D7JNpXQGGg6xq7QoawXhxrGlM9zwxLEEdQsWub8Vh0zsG9La1yJpNwR8kUTtc/KvUBRt7lG9bIM2ntQBg02yxiZQ/0Tel8HFc2C68CPywLonjEdkJvNXcrGOXBMzdVO4P/x6/Vo2509LF30K2vZzXZrDitUYrebkD7KQaFQqbMtQBUqhcTD6V4l/lfiL18Q/ykiagY3s17E/dXSd8It0H4pqylCoJ6mb9C3iFMZ2R4vnvIVY7737r7fYpH3vlr1nqWJ13/4wH7kPhZ9HHL4B);" value="" vertex="1">
+          <mxGeometry as="geometry" height="44" width="44" x="368.0" y="173.0" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Ventilator&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Fan&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="430.0" y="175.0" />
+        </mxCell>
+        <mxCell id="lib_Luftwaescher" parent="1" style="shape=stencil(rZTbcoMgEIafxtuMijn0Ok2v+hJoNpUJAgMYm7fvGhgVOia24x0/7H5fOJiEHE1NFSR5KmgDCXlP8vyzvdiOgqlq0BhxrXML29TF2kXiIzUKKuvmblQzWnJwK8ZqeYWOna1vYQKZzPar5JSQYyWFwF4mhRkmsIkygTXpt2vymrtPm63LCkkNWPyN06pxG0w8Zj7mwdn/wLK1r8gD6x4wXpGtVH8lZ8vIpbRWNlM4Dn6dfkmr65eWrTi7rPt7nbuHBU9jVMXki9QQZMa5ey1DF3DOlIHRH278EPizPPD76EkRWNH+OfajRt4m/H14sMEWOBOTyiy6g0O029GwUB0Dn7j3K6vJLgAW8+aoMt+trH6bVxdFULm22R//EnVYuoLbf8FL3OHlPHPjIP7CcMr91ZPTDw==);" value="" vertex="1">
+          <mxGeometry as="geometry" height="28" width="46" x="687.0" y="181.0" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Luftwäscher / adiabate Befeuchtung&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Humidifier&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="750.0" y="175.0" />
+        </mxCell>
+        <mxCell id="lib_Dampfbefeuchter" parent="1" style="shape=stencil(rVTbbsMgDP0aXqcUtqjvbfcfJHUW1IARIe3694MZ5TZFZVXffGyfcxxshYlD30oLjBdGamDiyDg/Sm2bChoY6taDC5lQvlGtLAi2BEWCsrdQe8pdpVOy6oAqvXd4gZs6+0RRpgWnfKyKExOHGo0JXIWmHxOBJJUJPcU3kZLNPaG3D8I2KGmIM867pi9R5jfzuS28e04YB/9IedS6LzQeKXu0/1Xe5SlX6D3quXgI/rx+JevLl8PBnAm7uNetPWScxmS1Vm7QwQKrrqNrGVlWxquJkcYrzLbGF3O8z506ZbY7ebkaanJ4zrrctl491qudE8yxXra+wnuf773P9Q7B+iRCin5P4vQD);" value="" vertex="1">
+          <mxGeometry as="geometry" height="28" width="52" x="44.0" y="261.0" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Dampfbefeuchter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Humidifier&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="110.0" y="255.0" />
+        </mxCell>
+        <mxCell id="lib_Pumpe" parent="1" style="shape=stencil(nZPBcsIgEIafhmsnwjiOZ2vPfQWCa7MjYRkgWt++EDIJ2Fptc8nun/0/lg0wsfOdtMB4Y2QPTLwyzt+HPik8ipesiCanXZ1Kb0GFrJ2lQ9nqyeeDoxNc8BAmC5oOHIb0VeyZ2CkyJnqRjJ+FaJJoYk3zmU3TMtcpe1nn3EZSDwFcVbX0j2ZU3u6DV/8D0xAekWfWtWI8IgeyfyWvniO3FAL1JTwG36bfSnX6cDSYQ85Ba7Qe7v6KJ07Hstot/EgOqhy1zgdmdiVJkSYXsfk9olmEj0+5gpXpkKWop3PR8rZqeV1aNJqikG/qwf5SWjNrqNLkodz30tgPO4zB7RyilC+j2H8B);" value="" vertex="1">
+          <mxGeometry as="geometry" height="22" width="22" x="379.0" y="264.0" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Pumpe&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Pump&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="430.0" y="255.0" />
+        </mxCell>
+        <mxCell id="lib_RepSchalter" parent="1" style="shape=stencil(pZRdbsIwDMdPk9epTWDaO4MDwAnS4q0WaRylAcbtl8yobTpVdOwtf3/87MRWhNp0jXYgZGF1C0K9Cyn34A51o00AH1V0XdkuVyybXOrOQR3YdtEedWWAPV3wdIIrHsM9BW0DHkPyqq1Qm5qsjblItusNMUmjjTHFFycVDLvd1cuatYukFlKP46jhFmh/LLt5cPkcmM7hEbln3TLGI3Ig91dyuYxcUQjUjuHx8Ov1K12fPj2d7ZG1T3Odm8OC1RhKTckf5CHTaAxvS5/ldNqadGrpAkMbq6yN13Ehg3Y2sHybtDTwnyqc8/LKk6f6d+UcV8rFd5ZLK8fDdCTRxF+D2n4D);" value="" vertex="1">
+          <mxGeometry as="geometry" height="18" width="18" x="701.0" y="266.0" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Reparaturschalter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:ElectricityBreaker (Annahme)&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="750.0" y="255.0" />
+        </mxCell>
+        <mxCell id="lib_FU" parent="1" style="html=1;fontSize=7;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="FU" vertex="1">
+          <mxGeometry as="geometry" height="16" width="24" x="58.0" y="347.0" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Frequenzumrichter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:VariableFrequencyDrive&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="110.0" y="335.0" />
+        </mxCell>
+        <mxCell id="lib_M" parent="1" style="ellipse;fontSize=7;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="M" vertex="1">
+          <mxGeometry as="geometry" height="18" width="18" x="381.0" y="346.0" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Stellmotor&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Actuator&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="430.0" y="335.0" />
+        </mxCell>
+        <mxCell id="lib_TF" parent="1" style="ellipse;fontSize=7;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="TF" vertex="1">
+          <mxGeometry as="geometry" height="20" width="20" x="700.0" y="345.0" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Fühler Temp. u. Feuchte&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:TemperatureSensor + s223:HumiditySensor&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="750.0" y="335.0" />
+        </mxCell>
+        <mxCell id="lib_T" parent="1" style="ellipse;fontSize=7;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="T" vertex="1">
+          <mxGeometry as="geometry" height="20" width="20" x="60.0" y="425.0" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Temperaturfühler / -wächter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:TemperatureSensor&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="110.0" y="415.0" />
+        </mxCell>
+        <mxCell id="lib_P" parent="1" style="ellipse;fontSize=7;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="P" vertex="1">
+          <mxGeometry as="geometry" height="20" width="20" x="380.0" y="425.0" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Druckgeber / Druckwächter&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:PressureSensor&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="430.0" y="415.0" />
+        </mxCell>
+        <mxCell id="lib_R" parent="1" style="ellipse;fontSize=7;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="R" vertex="1">
+          <mxGeometry as="geometry" height="20" width="20" x="700.0" y="425.0" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Rauchgassensor&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:ParticulateSensor (Smoke, Annahme)&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="750.0" y="415.0" />
+        </mxCell>
+        <mxCell id="lib_TPS" parent="1" style="ellipse;fontSize=6;html=1;whiteSpace=wrap;strokeColor=#000000;fillColor=#FFFFFF;" value="TPS" vertex="1">
+          <mxGeometry as="geometry" height="20" width="20" x="60.0" y="505.0" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Taupunktspiegel&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:TemperatureSensor (Annahme)&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="110.0" y="495.0" />
+        </mxCell>
+        <mxCell id="lib_J" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry as="geometry" height="6" width="6" x="387.0" y="512.0" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;" value="&lt;b&gt;Verzweigung / Mischpunkt&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;s223:Junction&lt;/font&gt;" vertex="1">
+          <mxGeometry as="geometry" height="40" width="240" x="430.0" y="495.0" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=9;strokeColor=#999999;fillColor=#FAFAFA;spacing=6;" value="&lt;b&gt;Luftarten (EN 16798-3, Farben wie Plan)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#F39C4A&quot;&gt;&lt;b&gt;━━━&lt;/b&gt;&lt;/font&gt; IDA&lt;br&gt;&lt;font color=&quot;#22B14C&quot;&gt;&lt;b&gt;━━━&lt;/b&gt;&lt;/font&gt; ODA&lt;br&gt;&lt;font color=&quot;#1F6FD0&quot;&gt;&lt;b&gt;━━━&lt;/b&gt;&lt;/font&gt; SUP&lt;br&gt;&lt;font color=&quot;#D4B000&quot;&gt;&lt;b&gt;━━━&lt;/b&gt;&lt;/font&gt; ETA&lt;br&gt;Kantenstil: strokeWidth=3;endArrow=classic;endSize=5" vertex="1">
+          <mxGeometry as="geometry" height="100" width="400" x="40.0" y="580.0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

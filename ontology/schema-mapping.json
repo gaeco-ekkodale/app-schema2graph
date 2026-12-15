@@ -1,0 +1,63 @@
+{
+  "$comment": "Mapping of a schematic drawio (symbols of the gaeco RLT library, like gaeco:DIAG-006) to ASHRAE 223P. Read by the Schema2Graph service (embedded) and shown in the app. Rules: docs/developer/06-mapping.md. Keep in sync with ontology/symbols/gaeco-rlt.drawio (gaeco:DIAG-005).",
+  "version": "1.0",
+  "ontology": "open223 223p.ttl b4c8e937",
+  "library": "symbols/gaeco-rlt.drawio",
+  "symbols": [
+    { "id": "heating-coil", "match": { "stencil": "lib_Erhitzer" }, "kind": "equipment", "classes": ["HeatingCoil"], "name": "Erhitzer" },
+    { "id": "cooling-coil", "match": { "stencil": "lib_Kuehler" }, "kind": "equipment", "classes": ["CoolingCoil"], "name": "Kühlregister" },
+    { "id": "filter", "match": { "stencil": "lib_Filter" }, "kind": "equipment", "classes": ["Filter"], "name": "Filter" },
+    { "id": "damper", "match": { "stencil": "lib_Klappe" }, "kind": "equipment", "classes": ["Damper"], "name": "Klappe" },
+    { "id": "fan", "match": { "stencil": "lib_Ventilator" }, "kind": "equipment", "classes": ["Fan"], "name": "Ventilator" },
+    { "id": "air-washer", "match": { "stencil": "lib_Luftwaescher" }, "kind": "equipment", "classes": ["Humidifier"], "name": "Luftwäscher" },
+    { "id": "steam-humidifier", "match": { "stencil": "lib_Dampfbefeuchter" }, "kind": "equipment", "classes": ["Humidifier"], "name": "Dampfbefeuchter" },
+    { "id": "pump", "match": { "stencil": "lib_Pumpe" }, "kind": "equipment", "classes": ["Pump"], "name": "Pumpe" },
+    { "id": "repair-switch", "match": { "stencil": "lib_RepSchalter" }, "kind": "equipment", "classes": ["ElectricityBreaker"], "name": "Rep.-Schalter", "status": "assumption" },
+    { "id": "vfd", "match": { "shape": "rect", "text": "FU" }, "kind": "equipment", "classes": ["VariableFrequencyDrive"], "name": "FU" },
+    { "id": "temp-humidity-sensor", "match": { "shape": "ellipse", "text": "TF" }, "kind": "sensor", "classes": ["TemperatureSensor", "HumiditySensor"], "quantities": ["Temperature", "RelativeHumidity"], "name": "TF" },
+    { "id": "temp-sensor", "match": { "shape": "ellipse", "text": "T" }, "kind": "sensor", "classes": ["TemperatureSensor"], "quantities": ["Temperature"], "name": "T" },
+    { "id": "pressure-sensor", "match": { "shape": "ellipse", "text": "P" }, "kind": "sensor", "classes": ["PressureSensor"], "quantities": ["Pressure"], "name": "P" },
+    { "id": "smoke-sensor", "match": { "shape": "ellipse", "text": "R" }, "kind": "sensor", "classes": ["ParticulateSensor"], "quantities": ["Dimensionless"], "name": "Rauchgassensor", "status": "assumption" },
+    { "id": "dew-point-mirror", "match": { "shape": "ellipse", "text": "TPS" }, "kind": "sensor", "classes": ["TemperatureSensor"], "quantities": ["Temperature"], "name": "Taupunktspiegel", "status": "assumption" },
+    { "id": "actuator", "match": { "shape": "ellipse", "text": "M" }, "kind": "actuator", "classes": ["Actuator"], "name": "Stellmotor" },
+    { "id": "junction", "match": { "shape": "ellipse", "fill": "#000000", "maxSize": 10, "minSize": 4 }, "kind": "junction", "classes": ["Junction"], "name": "Abzweig" },
+    { "id": "terminal", "match": { "shape": "ellipse", "maxSize": 3 }, "kind": "terminal", "classes": ["PhysicalSpace"], "name": "Luftanschluss", "status": "assumption", "$comment": "End point of an air path; its air type comes from the nearest text cell (ODA, SUP, ETA, EHA, IDA …), see terminals." }
+  ],
+  "terminals": {
+    "ODA": "Außenluft", "SUP": "Zuluft", "ETA": "Abluft", "EHA": "Fortluft", "IDA": "Raumluft", "RCA": "Umluft", "MIA": "Mischluft"
+  },
+  "flowLines": {
+    "$comment": "Solid lines with strokeWidth >= minStrokeWidth between symbols are flow connections (s223:cnx via connection points and a duct), direction source -> target. Sensors drawn in the line are not part of the flow: they observe the nearest upstream element that is not a sensor.",
+    "minStrokeWidth": 2,
+    "medium": "Fluid-Air",
+    "colors": { "#F39C4A": "IDA", "#22B14C": "ODA", "#1F6FD0": "SUP", "#D4B000": "ETA", "#B85450": "EHA" }
+  },
+  "functionLines": {
+    "$comment": "Thin or dashed lines are functional links. The first rule whose source/target kinds or classes match wins.",
+    "rules": [
+      { "from": "sensor", "to": "*", "rel": "observes" },
+      { "from": "actuator", "to": "equipment", "rel": "actuates" },
+      { "from": "VariableFrequencyDrive", "to": "Fan", "rel": "electricity" },
+      { "from": "ElectricityBreaker", "to": "*", "rel": "electricity" },
+      { "from": "Pump", "to": "Humidifier", "rel": "containedIn" },
+      { "from": "equipment", "to": "equipment", "rel": "containedIn" }
+    ]
+  },
+  "labels": {
+    "$comment": "Text cells without a symbol are labels. A label belongs to the symbol with the lowest score 3 x distance across the label axis + distance along the axis beyond the label ends (axis vertical for a label rotated by -90, horizontal otherwise); max score maxDistance. Text: '<name>[ – <role>] [<id> · <signal>]', several points separated by ';'. With a role, the name names the element (or its function-line partner) and the data point belongs to the partner whose kind/class the role names.",
+    "maxDistance": 80,
+    "pattern": "^(?<name>.+?)(?:\\s+[–-]\\s+(?<role>[^\\[]+?))?\\s*(?:\\[(?<points>[^\\]]+)\\])?\\s*$",
+    "point": "^\\s*(?<id>(?:L|SV)\\d+)\\s*·\\s*(?<signal>.+?)\\s*$",
+    "roles": {
+      "Stellmotor": "actuator",
+      "Drucküberwachung": "PressureSensor",
+      "Druckwächter": "PressureSensor",
+      "Druckgeber": "PressureSensor",
+      "Pumpe": "Pump"
+    },
+    "virtual": ["Mittelwert", "berechnet"],
+    "sensorNamePrefix": true
+  },
+  "dataPointIds": "^(?:L|SV)\\d+$",
+  "signals": ["AI", "AO", "DI", "DO", "24 VDC", "24 VAC", "230 VAC", "400 VAC"]
+}

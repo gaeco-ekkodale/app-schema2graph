@@ -1,0 +1,72 @@
+{
+  "$comment": "Single source for tools/S223Guideline (mont-s223.guideline, s223-subset.ttl) and tools/MontSchema2Graph (mont-schema2graph*.ttl). classes = every 223P class the Schema2Graph app writes as a node (docs/developer/03-data-model.md; testdata/g318/g318.s2g.drawio). Supertypes up to s223:Concept are added by the generator. relations = object relations between nodes; enumRelations = relations whose target is an enumeration value (s223 EnumerationKind subclass), stored as enum property on the node, not as relation.",
+  "ontology": "vendor/223p.ttl",
+  "source": {
+    "repository": "https://github.com/open223/open223.info",
+    "file": "223p.ttl",
+    "commit": "b4c8e937e65e9be19457521ae2f281e98bbf8073",
+    "date": "2026-10-16",
+    "sha256": "08f80bd6e150"
+  },
+  "classes": [
+    "AirHandlingUnit",
+    "System",
+    "PhysicalSpace",
+    "Filter",
+    "HeatingCoil",
+    "CoolingCoil",
+    "Humidifier",
+    "Damper",
+    "Fan",
+    "Pump",
+    "VariableFrequencyDrive",
+    "ElectricityBreaker",
+    "Junction",
+    "Actuator",
+    "TemperatureSensor",
+    "HumiditySensor",
+    "PressureSensor",
+    "ParticulateSensor",
+    "InletConnectionPoint",
+    "OutletConnectionPoint",
+    "Duct",
+    "Pipe",
+    "Conductor",
+    "QuantifiableObservableProperty",
+    "EnumeratedObservableProperty",
+    "QuantifiableActuatableProperty",
+    "EnumeratedActuatableProperty"
+  ],
+  "relations": [
+    "cnx",
+    "contains",
+    "hasMember",
+    "observes",
+    "hasObservationLocation",
+    "hasExternalReference",
+    "hasConnectionPoint",
+    "isConnectionPointOf",
+    "connectsAt",
+    "connectsThrough",
+    "actuates",
+    "actuatedByProperty",
+    "hasProperty",
+    "hasPhysicalLocation"
+  ],
+  "enumRelations": [
+    "hasMedium",
+    "hasRole"
+  ],
+  "quantityKinds": [
+    "Temperature",
+    "RelativeHumidity",
+    "Pressure",
+    "DewPointTemperature",
+    "MassConcentration",
+    "Dimensionless",
+    "VolumeFlowRate",
+    "Frequency",
+    "Voltage",
+    "Power"
+  ]
+}

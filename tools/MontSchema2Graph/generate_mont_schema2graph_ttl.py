@@ -1,0 +1,209 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+"""Generates the Schema2Graph extension of the mont document ontology.
+
+Usage (stdlib only, run tools/S223Guideline first - it writes _docker/gaeco/s223-subset.ttl):
+    python -I tools/MontSchema2Graph/generate_mont_schema2graph_ttl.py [ontology-dir [models-dir]]
+
+Writes (into the models of the package, _docker/gaeco)
+  mont-schema2graph.ttl                   mont:TimeseriesExternalReference, mont:SchematicDocument,
+                                          mont:SchematicDiagram (+ datatype properties without rdfs:range),
+                                          mont:isAbout  documents -> every s223 class of the subset + IfcBuilding,
+                                                        IfcBuildingStorey, IfcSpace,
+                                          s223:hasPhysicalLocation  equipment -> IfcBuilding/IfcBuildingStorey/IfcSpace,
+                                          s223:hasExternalReference  property -> mont:TimeseriesExternalReference
+  mont-schema2graph-bactwin.ttl           mont:isAbout  mont:BACtwinDataPoint -> s223 property classes
+
+Pattern and reasons as BACtwin tools/MontBactwin/generate_mont_bactwin_ttl.py: the InstanceService stores
+every ontology file separately and pairs every rdfs:domain with every rdfs:range of a property inside one
+file. mont:isAbout from the documents and from BACtwin data points have different ranges, so they live in
+two files - in one file a BACtwin data point would be allowed to be "about" a fan. Ranges are listed
+explicitly (no subclass reasoning for IFC). Single source of classes and properties:
+ontology/mont-schema2graph.json; s223 classes: _docker/gaeco/s223-subset.ttl.
+"""
+
+import json
+import os
+import re
+import sys
+
+MONT = "https://gaeco.ekkodale.com/ontology/mont#"
+S223 = "http://data.ashrae.org/standard223#"
+IFC = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/"
+
+PREFIXES = """\
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mont: <https://gaeco.ekkodale.com/ontology/mont#> .
+@prefix s223: <http://data.ashrae.org/standard223#> .
+@prefix ifc:  <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/> .
+"""
+
+
+def esc(text):
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def q(iri):
+    for prefix, ns in (("mont:", MONT), ("s223:", S223), ("ifc:", IFC)):
+        if iri.startswith(ns) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", iri[len(ns):]):
+            return prefix + iri[len(ns):]
+    return f"<{iri}>"
+
+
+def subset_classes(path):
+    """s223 classes of s223-subset.ttl and their direct superclasses."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    parents = {}
+    for block in re.split(r"\n\s*\n", text):
+        m = re.search(r"^s223:([A-Za-z0-9_-]+) a rdfs:Class", block, re.M)
+        if not m:
+            continue
+        sup = re.search(r"rdfs:subClassOf ([^;]+);", block)
+        parents[S223 + m.group(1)] = [S223 + s.strip()[5:] for s in sup.group(1).split(",")] if sup else []
+    return parents
+
+
+def below(parents, cls, root):
+    seen, stack = set(), [cls]
+    while stack:
+        c = stack.pop()
+        if c == root:
+            return True
+        for p in parents.get(c, []):
+            if p not in seen:
+                seen.add(p)
+                stack.append(p)
+    return False
+
+
+def object_list(iris):
+    return ",\n".join("        " + q(i) for i in iris)
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    onto = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..", "ontology")
+    models = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, "..", "..", "_docker", "gaeco")
+    with open(os.path.join(onto, "mont-schema2graph.json"), encoding="utf-8") as f:
+        ext = json.load(f)
+    with open(os.path.join(onto, "s223-selection.json"), encoding="utf-8") as f:
+        source = json.load(f)["source"]
+    parents = subset_classes(os.path.join(models, "s223-subset.ttl"))
+    if not parents:
+        raise SystemExit("no classes in s223-subset.ttl - run tools/S223Guideline first")
+
+    s223_all = sorted(parents)
+    properties = [c for c in s223_all if below(parents, c, S223 + "Property")]
+    equipment = [c for c in s223_all if below(parents, c, S223 + "Equipment")]
+    locations = ext["locations"]
+    ts_ref = MONT + "TimeseriesExternalReference"
+    pin = f"{source['repository']} {source['file']} @ {source['commit']} ({source['date']})"
+
+    out = [PREFIXES, f"""
+# GENERATED by tools/MontSchema2Graph/generate_mont_schema2graph_ttl.py - do not edit by hand.
+# Schema2Graph extension of the mont document ontology (mont, a model of the platform; CIDOC CRM / CRMdig) and of
+# ASHRAE 223P (s223-subset.ttl, {pin}).
+# Upload as its own ontology next to mont.ttl and s223-subset.ttl. mont:isAbout from BACtwin data points
+# is in mont-schema2graph-bactwin.ttl (the InstanceService pairs every domain with every range per file).
+
+<https://gaeco.ekkodale.com/ontology/mont-schema2graph>
+    a owl:Ontology ;
+    rdfs:label "mont Schema2Graph extension" ;
+    rdfs:comment "Plant schematic (PDF) and its drawio diagram as digital resources about the elements of an ASHRAE 223P plant graph; references from 223P properties to external time series; location of a plant in the IFC building structure." ;
+    dcterms:source <https://github.com/open223/open223.info/blob/{source['commit']}/223p.ttl> ;
+    dcterms:publisher "ekkodale GmbH" .
+
+### Classes
+"""]
+    for c in ext["classes"]:
+        out.append(
+            f"{q(c['iri'])} a rdfs:Class, owl:Class ;\n"
+            f"    rdfs:subClassOf {q(c['subClassOf'])} ;\n"
+            f"    rdfs:label \"{esc(c['name'])}\" ;\n"
+            f"    rdfs:comment \"{esc(c['definition'])}\" .\n")
+    out.append("### Datatype properties (documentation only)\n"
+               "# Values live on the node as guideline properties (mont-schema2graph.guideline); no rdfs:range\n"
+               "# (an IRI range would be stored as a bogus graph relation).\n")
+    for c in ext["classes"]:
+        for p in c["properties"]:
+            out.append(
+                f"{q(p['iri'])} a owl:DatatypeProperty ;\n"
+                f"    rdfs:label \"{esc(p['name'])}\" ;\n"
+                f"    rdfs:comment \"{esc(p['description'])}\" ;\n"
+                f"    rdfs:domain {q(c['iri'])} .\n")
+    documents = ext["isAbout"]["documents"]["domain"]
+    out.append(f"""### Object properties
+
+# mont:isAbout is declared in mont.ttl; re-declared here with the Schema2Graph domain/range.
+mont:isAbout a owl:ObjectProperty ;
+    rdfs:label "is about" ;
+    rdfs:comment "Links the schematic PDF (original source) and its drawio diagram (generated input variant) to every element of the plant and to its location. To be treated as 'P129_is_about' of CIDOC CRM." ;
+    rdfs:domain
+{object_list(documents)} ;
+    rdfs:range
+{object_list(s223_all + locations)} .
+
+# s223:hasPhysicalLocation (223P: Equipment -> PhysicalSpace) extended to the IFC building structure:
+# the user places the plant at a building, storey or space of the gaeco graph.
+s223:hasPhysicalLocation a owl:ObjectProperty ;
+    rdfs:label "has physical location" ;
+    rdfs:comment "Location of a plant (s223 equipment) in the IFC building structure of the gaeco graph." ;
+    rdfs:domain
+{object_list(equipment)} ;
+    rdfs:range
+{object_list(locations)} .
+
+# s223:hasExternalReference (223P: Property -> ExternalReference) with the Schema2Graph subclass.
+s223:hasExternalReference a owl:ObjectProperty ;
+    rdfs:label "has external reference" ;
+    rdfs:comment "Reference from a 223P property to its time series and data point id (mont:TimeseriesExternalReference)." ;
+    rdfs:domain
+{object_list(properties)} ;
+    rdfs:range
+{object_list([ts_ref])} .
+""")
+    main_path = os.path.join(models, "mont-schema2graph.ttl")
+    with open(main_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(out))
+
+    bactwin = ext["isAbout"]["bactwin"]["domain"]
+    with open(os.path.join(models, "mont-schema2graph-bactwin.ttl"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(PREFIXES + f"""
+# GENERATED by tools/MontSchema2Graph/generate_mont_schema2graph_ttl.py - do not edit by hand.
+# Schema2Graph: link of BACtwin data points (mont-bactwin.ttl) to ASHRAE 223P properties
+# (s223-subset.ttl). Own file: the InstanceService pairs every domain with every range per file.
+
+<https://gaeco.ekkodale.com/ontology/mont-schema2graph-bactwin>
+    a owl:Ontology ;
+    rdfs:label "mont Schema2Graph - BACtwin link" ;
+    rdfs:comment "BACtwin data point is about the 223P property it reports (data point id of the schematic)." ;
+    dcterms:publisher "ekkodale GmbH" .
+
+mont:isAbout a owl:ObjectProperty ;
+    rdfs:label "is about" ;
+    rdfs:comment "Links a BACtwin data point to the ASHRAE 223P property it reports. To be treated as 'P129_is_about' of CIDOC CRM." ;
+    rdfs:domain
+{object_list(bactwin)} ;
+    rdfs:range
+{object_list(properties)} .
+""")
+    print(f"wrote {main_path}: {len(ext['classes'])} classes, "
+          f"{sum(len(c['properties']) for c in ext['classes'])} datatype properties, isAbout range "
+          f"{len(s223_all)} s223 + {len(locations)} IFC classes, hasPhysicalLocation domain {len(equipment)}, "
+          f"hasExternalReference domain {len(properties)}")
+    print(f"wrote mont-schema2graph-bactwin.ttl: isAbout BACtwinDataPoint -> {len(properties)} property classes")
+
+
+if __name__ == "__main__":
+    main()

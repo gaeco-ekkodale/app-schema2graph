@@ -1,0 +1,71 @@
+{
+  "$comment": "Single source of the Schema2Graph extension of mont (docs/developer/03-data-model.md). Read by tools/MontSchema2Graph/generate_mont_schema2graph_ttl.py (mont-schema2graph.ttl, mont-schema2graph-bactwin.ttl) and tools/S223Guideline (mont-schema2graph.guideline). Datatype properties carry no rdfs:range in the TTL (BACtwin stumbling block 3).",
+  "classes": [
+    {
+      "iri": "https://gaeco.ekkodale.com/ontology/mont#TimeseriesExternalReference",
+      "code": "TimeseriesExternalReference",
+      "name": "Timeseries External Reference",
+      "subClassOf": "http://data.ashrae.org/standard223#ExternalReference",
+      "definition": "Reference from an s223:Property to a time series outside the graph (e.g. InfluxDB): measured values stay external (UC-9 BR-08). Carries the data point id of the schematic.",
+      "properties": [
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#tsSource", "name": "source", "description": "System that holds the time series, e.g. 'influxdb' or 'schema2graph' (not yet connected)." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#tsDatabase", "name": "database", "description": "Database / bucket of the time series." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#tsMeasurement", "name": "measurement", "description": "Measurement (table) of the time series; Schema2Graph sets the plant key, e.g. G318." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#tsField", "name": "field", "description": "Field of the time series; Schema2Graph sets the data point id." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#tsTags", "name": "tags", "description": "Tags selecting the series, 'key=value' pairs separated by ';'." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#dataPointId", "name": "dataPointId", "description": "Data point id from the schematic (e.g. L11, SV1), unchanged (UC-9 BR-03); key for BACtwin and the building automation.", "required": true },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#signalType", "name": "signalType", "description": "Signal type from the terminal strip: AI, AO, DI, DO or a supply (400 VAC, 230 VAC, 24 VDC)." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont/TimeseriesExternalReference/Name", "name": "Name", "description": "Display name (InstanceNaming), e.g. 'L11 AI'." }
+      ]
+    },
+    {
+      "iri": "https://gaeco.ekkodale.com/ontology/mont#SchematicDocument",
+      "code": "SchematicDocument",
+      "name": "Schematic Document",
+      "subClassOf": "https://gaeco.ekkodale.com/ontology/mont#DigitalResource",
+      "definition": "Plant schematic as PDF (original source, e.g. 'Datenpunkte Lueftung' of plant G318). CRMdig D1 Digital Object; linked to every element of the plant via mont:isAbout.",
+      "properties": [
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicFileName", "name": "fileName", "description": "File name of the PDF.", "required": true },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicSha256", "name": "sha256", "description": "SHA-256 of the file (hex).", "required": true },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicPageCount", "name": "pageCount", "description": "Number of pages.", "type": "integer" },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicTitle", "name": "title", "description": "Plan title from the title block." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicPlanDate", "name": "planDate", "description": "Plan date from the title block (as printed)." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicAuthor", "name": "author", "description": "Drawn / checked by, from the title block." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#schematicContentUrl", "name": "contentUrl", "description": "Where the file can be loaded (Schema2Graph API)." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont/SchematicDocument/Name", "name": "Name", "description": "Display name (InstanceNaming)." }
+      ]
+    },
+    {
+      "iri": "https://gaeco.ekkodale.com/ontology/mont#SchematicDiagram",
+      "code": "SchematicDiagram",
+      "name": "Schematic Diagram",
+      "subClassOf": "https://gaeco.ekkodale.com/ontology/mont#DigitalResource",
+      "definition": "draw.io diagram of the plant in the Schema2Graph profile (generated input variant of the schematic, used by the app). CRMdig D1 Digital Object; linked to every element of the plant via mont:isAbout.",
+      "properties": [
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#diagramFileName", "name": "fileName", "description": "File name of the drawio.", "required": true },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#diagramSha256", "name": "sha256", "description": "SHA-256 of the file as written (hex).", "required": true },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#diagramProfile", "name": "profile", "description": "drawio profile, e.g. s2g/1." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont#diagramContentUrl", "name": "contentUrl", "description": "Where the file can be loaded (Schema2Graph API)." },
+        { "iri": "https://gaeco.ekkodale.com/ontology/mont/SchematicDiagram/Name", "name": "Name", "description": "Display name (InstanceNaming)." }
+      ]
+    }
+  ],
+  "isAbout": {
+    "documents": {
+      "domain": [
+        "https://gaeco.ekkodale.com/ontology/mont#SchematicDocument",
+        "https://gaeco.ekkodale.com/ontology/mont#SchematicDiagram"
+      ],
+      "range": "every class of s223-selection.json (concrete and supertypes) + IfcBuilding, IfcBuildingStorey, IfcSpace"
+    },
+    "bactwin": {
+      "domain": [ "https://gaeco.ekkodale.com/ontology/mont#BACtwinDataPoint" ],
+      "range": "every Property class of s223-selection.json (concrete and supertypes)"
+    }
+  },
+  "locations": [
+    "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding",
+    "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey",
+    "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace"
+  ]
+}

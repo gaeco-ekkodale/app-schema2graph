@@ -1,0 +1,38 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+packageId: app-schema2graph
+version: 1.0.0
+name: Schema2Graph
+description: "Gaeco Schema2Graph - writes HVAC plants from schematic PDFs (reviewed drawio input) as ASHRAE 223P plant graph (equipment, connections, sensors, actuators, data point references), located at a building or space and linked to BACtwin data points. Menu entry: Schema2Graph."
+dockerComposeFile: "docker-compose.yml"
+envSchemaFile: ".env.schema.yaml"
+iconFile: "schema2graph.svg"
+readmeFile: "README.md"
+documentationUrl: "https://github.com/gaeco-ekkodale/app-schema2graph/tree/main/docs"
+repositoryUrl: "https://github.com/gaeco-ekkodale/app-schema2graph"
+isPrivate: true
+packageFiles:
+  - name: gaeco/s223-subset.ttl
+    description: "Ontologie: Auswahl aus ASHRAE 223P (Klassen, die Schema2Graph schreibt, und ihre Relationen)."
+  - name: gaeco/mont-schema2graph.ttl
+    description: "Ontologie: Schema2Graph-Erweiterung von mont (Schemadokumente, Zeitreihen-Referenz, Verortung)."
+  - name: gaeco/mont-schema2graph-bactwin.ttl
+    description: "Ontologie: mont:isAbout von BACtwin-Datenpunkten auf 223P-Properties."
+  - name: gaeco/mont-s223.guideline
+    description: "Guideline: Klassifikationen der 223P-Auswahl mit Name, Anlagen- und Elementschlüssel."
+  - name: gaeco/mont-schema2graph.guideline
+    description: "Guideline: Klassifikationen der Schema2Graph-Erweiterung."
+tags:
+  - gaeco
+  - schema2graph
+  - ashrae-223p
+  - hvac
+  - bacnet

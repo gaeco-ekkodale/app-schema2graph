@@ -1,0 +1,33 @@
+// Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+//
+// This file is part of the gaeco platform system.
+//
+// Use of this file is governed by the terms of the license
+// in LICENSE.md at the root of this repository.
+// Unauthorized copying, modification, distribution, or use of this file,
+// via any medium, is strictly prohibited except as expressly permitted
+// under that license.
+
+import { NavLink } from 'react-router-dom'
+import { schema2graphPath } from '../shared/routing'
+
+export const VIEWER_DEMO_PATH = '/node-viewer'
+
+/** Stands in for the gaeco host's menu: the exposed app and a viewer demo page. */
+export default function MockHostNavigation() {
+  const entry = ({ isActive }: { isActive: boolean }) => `px-3 py-1.5 rounded-sm text-sm ${isActive ? 'bg-white/20 font-semibold' : 'hover:bg-white/10'}`
+  const mock = import.meta.env.VITE_USE_MOCK === 'true'
+
+  return (
+    <nav className="flex items-center gap-2 bg-slate-800 px-4 py-2 text-white">
+      <span className="mr-4 text-sm font-semibold opacity-80">gaeco (mock host)</span>
+      <NavLink to={schema2graphPath()} className={entry}>
+        Schema2Graph
+      </NavLink>
+      <NavLink to={VIEWER_DEMO_PATH} className={entry}>
+        Viewer (Demo)
+      </NavLink>
+      {mock && <span className="ml-auto rounded bg-amber-400 px-2 py-0.5 text-xs font-semibold text-slate-900">Mock-API</span>}
+    </nav>
+  )
+}
