@@ -12,7 +12,7 @@
 
 The app validates with dotNetRDF before writing (docs/developer/01-architecture.md). This script runs the
 reference implementation pyshacl with SHACL-AF (sh:rule inference, advanced=True) on the same export, so
-both validators can be compared (used by the end-to-end check, PBI 9912).
+both validators can be compared.
 
     pip install pyshacl
     python -I tools/validate_shacl.py plant.ttl [--shapes ontology/vendor/223p.ttl] [--extra _docker/gaeco/mont-schema2graph.ttl]

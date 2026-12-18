@@ -257,7 +257,7 @@ export interface WriteResult {
   violations?: ShaclViolation[]
 }
 
-// --- BACtwin link (PBI 9910) ------------------------------------------------------------------
+// --- BACtwin link ----------------------------------------------------------------------------
 
 export interface BactwinCandidate {
   nodeId: string

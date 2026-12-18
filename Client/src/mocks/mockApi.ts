@@ -36,7 +36,7 @@ import type {
 // does not interpret schematics (that is the service's job), so the mock serves plant G318 as the
 // service interpreted it: public/mock/model.snapshot.json (written by the server tests from
 // testdata/g318), with public/mock/expected.json as fallback while no snapshot is there. The drawio is
-// the normal schematic (g318.drawio = gaeco:DIAG-006), the PDF the original. State lives in memory.
+// the normal schematic (g318.drawio), the PDF the original. State lives in memory.
 
 interface MockPlant {
   summary: PlantSummary
@@ -71,14 +71,14 @@ const now = () => new Date().toISOString()
 const nodeIdOf = (plantKey: string, key: string, suffix?: string) => `mock-${plantKey}-${key}${suffix ? `-${suffix}` : ''}`
 
 const USE_CASE: UseCase = { id: '413e3104-521f-4326-b138-398d2c77cb0c', name: '2-Building' }
-const BUILDING_ID = 'mock-ibpdi-building-hq'
-const IFC_BUILDING_ID = 'mock-ifc-building-hq'
+const BUILDING_ID = 'mock-ibpdi-building-1'
+const IFC_BUILDING_ID = 'mock-ifc-building-1'
 
 const BUILDINGS: Building[] = [
   {
     id: BUILDING_ID,
-    name: 'ekkodale Headquarter',
-    buildingCode: 'HQ0001',
+    name: 'Musterhaus',
+    buildingCode: 'MH0001',
     classificationIdentifier: 'https://ibpdi.datacat.org/class/Building',
     classification: 'Building',
     hasModel: true,
@@ -88,7 +88,7 @@ const BUILDINGS: Building[] = [
 
 const TREE: BuildingTree = {
   id: BUILDING_ID,
-  name: 'ekkodale Headquarter',
+  name: 'Musterhaus',
   classificationIdentifier: 'https://ibpdi.datacat.org/class/Building',
   ifcBuildings: BUILDINGS[0].ifcBuildings,
   storeys: [
@@ -116,13 +116,13 @@ const LOCATION_NAMES = new Map<string, { name: string; classificationIdentifier:
 const BACTWIN: BactwinCandidate[] = [
   ...['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L14', 'L15', 'L16', 'L17'].map((dp, i) => ({
     nodeId: `mock-bactwin-${dp}`,
-    name: `HQ0001_U00001_R0001_4_RLT01_${dp}`,
-    bas: `HQ0001_U00001_R0001_4_RLT01_TF${String(i + 1).padStart(2, '0')}_MW01`,
+    name: `MH0001_U00001_R0001_4_RLT01_${dp}`,
+    bas: `MH0001_U00001_R0001_4_RLT01_TF${String(i + 1).padStart(2, '0')}_MW01`,
     description: `G318 ${dp} Temperatur`,
   })),
-  { nodeId: 'mock-bactwin-L11a', name: 'HQ0001_U00001_R0001_4_RLT01_L11', bas: 'HQ0001…_TF20_MW01', description: 'G318 L11 oben' },
-  { nodeId: 'mock-bactwin-L11b', name: 'HQ0001_U00001_R0001_4_RLT01_KUE_L11', bas: 'HQ0001…_TF21_MW01', description: 'L11 Kühler' },
-  { nodeId: 'mock-bactwin-other', name: 'HQ0001_U00001_R0001_4_HZG01_VL01', bas: 'HQ0001…_HZG01', description: 'Heizung Vorlauf' },
+  { nodeId: 'mock-bactwin-L11a', name: 'MH0001_U00001_R0001_4_RLT01_L11', bas: 'MH0001…_TF20_MW01', description: 'G318 L11 oben' },
+  { nodeId: 'mock-bactwin-L11b', name: 'MH0001_U00001_R0001_4_RLT01_KUE_L11', bas: 'MH0001…_TF21_MW01', description: 'L11 Kühler' },
+  { nodeId: 'mock-bactwin-other', name: 'MH0001_U00001_R0001_4_HZG01_VL01', bas: 'MH0001…_HZG01', description: 'Heizung Vorlauf' },
 ]
 
 async function fetchMock(file: string): Promise<Response> {

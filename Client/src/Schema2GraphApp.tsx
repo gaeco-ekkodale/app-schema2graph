@@ -26,7 +26,7 @@ import { ErrorBox, Menu, Spinner } from './shared/ui'
 import type { PlantModel } from './types'
 import './index.css'
 
-/** The steps of a plant, in the words of the use case (UC-9): check the model, locate, check and write, link. */
+/** The steps of a plant, in the words of the use case: check the model, locate, check and write, link. */
 const STEPS: [Step, string][] = [
   ['review', 'Modell prüfen'],
   ['location', 'Ort wählen'],

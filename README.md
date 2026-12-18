@@ -54,11 +54,10 @@ With the gaeco platform running locally (PlatformConfig Server in local mode), f
 | `start.bat 3` | builds the images, starts nothing |
 | `start.bat nobuild` | mode 1 with the tags in `_docker/.env` |
 | `start.bat models` | only uploads the models of `_docker/gaeco/` |
-| `start.bat demo` | demo data: rights in the use case `Demo` and plant G318 written there (`_docker/demo/seed.py`); the schematic PDF and the drawio of the plant are not part of this repository, without them the seed skips the plant |
 
 `start.bat` creates a missing `_docker/.env` from `.env.example`; the server image needs `_docker/nuget.config` (copy
-`nuget.config.example`). Without the demo seed, `python -I tools/seed-schema2graph.py` sets the write rights after the
-models are uploaded.
+`nuget.config.example` and paste a GitHub token with `read:packages`).
+`python -I tools/seed-schema2graph.py` sets the write rights after the models are uploaded.
 
 | Container | Local port |
 |---|---|
@@ -76,7 +75,7 @@ cd Client && npm ci && npm run dev           # http://localhost:3210
 cd Client && npm run lint && npm test -- --run && npm run build
 ```
 
-Build as the pipelines do (NUKE, `build/`): `./build.ps1` or `./build.sh`. Details: [development](docs/developer/05-development.md).
+The CI build (`build/`, `_pipeline/`) is not part of the public repository. Details: [development](docs/developer/05-development.md).
 
 ## Documentation
 

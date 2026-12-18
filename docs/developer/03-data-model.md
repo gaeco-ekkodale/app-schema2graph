@@ -137,5 +137,4 @@ Migrations in `Server/Infrastructure/Migrations`, applied at start.
 The tests use plant G318 (air handling unit, plan "Datenpunkte Lüftung", vector PDF, A3, one page) in `testdata/g318` (a third-party plan, not
 part of the public release): the PDF, the schematic drawio (input), the reviewed 223P topology (reference), `expected.json` (55 elements with
 classes, data points, signals, status and PDF boxes, 53 relations, flow orders; 34 ids in the schematic, 36 in the
-PDF) and `model.snapshot.json` (the answer of `GET /plants/{id}` after upload, for the client mock). A copy of PDF and
-drawio for the demo is in `_docker/demo/`.
+PDF) and `model.snapshot.json` (the answer of `GET /plants/{id}` after upload, for the client mock).

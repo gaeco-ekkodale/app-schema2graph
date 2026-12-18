@@ -12,8 +12,8 @@ namespace Gaeco.Schema2Graph.Domain.Graph;
 
 /// <summary>
 /// The classification and relation identifiers the building tree is derived from. Bound from the
-/// <c>Graph</c> configuration section; the defaults are what the 2-Building use case of local-e2e
-/// carries (observed on the state topic, see Server/README.md).
+/// <c>Graph</c> configuration section; the defaults are the identifiers of the gaeco base
+/// models as they appear on the state topic.
 /// </summary>
 public sealed class GraphVocabulary
 {

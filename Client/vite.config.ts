@@ -15,7 +15,7 @@ import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
 import { ENV_KEYS } from './env.d.ts'
 
-// public/mock holds the G318 test data for `npm run dev:mock` only - not part of the image.
+// public/mock holds the test data for `npm run dev:mock` only - not part of the image.
 const dropMockData = (): Plugin => ({
   name: 'schema2graph-drop-mock-data',
   apply: 'build',

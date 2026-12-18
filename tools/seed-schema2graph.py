@@ -58,7 +58,7 @@ MODELS_CLIENT = "core-platform-config"  # its token names core-ontology and core
 GUIDELINE = "http://localhost:5008"
 ONTOLOGY = "http://localhost:5023"
 USE_CASE_NAME = os.environ.get("GAECO_USE_CASE", "Demo")
-ADMIN_GROUP = "afc11091-e386-4490-9ea9-00eb02fe6b7f"  # /Admin in the shipped realm (as local-e2e seed.py)
+ADMIN_GROUP = "afc11091-e386-4490-9ea9-00eb02fe6b7f"  # /Admin in the shipped realm
 WRITE = "Write"
 
 MONT = "https://gaeco.ekkodale.com/ontology/mont#"
@@ -134,7 +134,7 @@ def use_case_id():
     for u in call(f"{USECASE}/api/usecases"):
         if u["name"] == USE_CASE_NAME:
             return u["id"]
-    raise SystemExit(f"use case {USE_CASE_NAME} not found - create it first (local-e2e seed.py)")
+    raise SystemExit(f"use case {USE_CASE_NAME} not found - create it first in Platform Config")
 
 
 def holders():

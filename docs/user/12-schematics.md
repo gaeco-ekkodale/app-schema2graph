@@ -109,7 +109,7 @@ Exits with "no vector text" when no page has text. Output:
 
 ```jsonc
 {
-  "file": "3_1_1_Lueftungsschema.pdf",
+  "file": "ventilation-schematic.pdf",
   "pages": [{
     "page": 1, "width": 1190.52, "height": 841.92,
     "words": [ { "text": "Simulation",            // read forwards (rotated words are reversed)
@@ -125,9 +125,9 @@ Exits with "no vector text" when no page has text. Output:
 
 ## Benchmark
 
-The drawio of plant G318 is the reference result; `testdata/g318/expected.json` holds the expected interpretation
+The drawio of the reference plant is the reference result; `testdata/<plant>/expected.json` holds the expected interpretation
 (55 elements, 223P classes, data points, topology, flow orders, source boxes), generated from independent sources by
-`tools/TestData/make_expected.py`. An AI result for G318 is acceptable when the app produces the same interpretation
-from it: replace `testdata/g318/g318.drawio` locally by the AI result and run the server tests, or upload it in the
+`tools/TestData/make_expected.py` (test data and tool are internal only). An AI result is acceptable when the app produces the same interpretation
+from it: replace the reference drawio in `testdata/<plant>/` locally by the AI result and run the server tests, or upload it in the
 app and compare the review table. Element keys (cell ids) may differ; classes, data points, relations and flow
-orders must not. Ids the drawio leaves out appear as open items (G318: SV3, SV17).
+orders must not. Ids the drawio leaves out appear as open items.

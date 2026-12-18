@@ -1,5 +1,5 @@
 {
-  "$comment": "Mapping of a schematic drawio (symbols of the gaeco RLT library, like gaeco:DIAG-006) to ASHRAE 223P. Read by the Schema2Graph service (embedded) and shown in the app. Rules: docs/developer/06-mapping.md. Keep in sync with ontology/symbols/gaeco-rlt.drawio (gaeco:DIAG-005).",
+  "$comment": "Mapping of a schematic drawio (symbols of the gaeco RLT library) to ASHRAE 223P. Read by the Schema2Graph service (embedded) and shown in the app. Rules: docs/developer/06-mapping.md. Keep in sync with ontology/symbols/gaeco-rlt.drawio.",
   "version": "1.0",
   "ontology": "open223 223p.ttl b4c8e937",
   "library": "symbols/gaeco-rlt.drawio",

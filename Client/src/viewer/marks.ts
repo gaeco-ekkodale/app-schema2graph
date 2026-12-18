@@ -51,5 +51,5 @@ export const STATUS_BADGE: Record<ElementStatus, string> = {
   excluded: 'bg-gray-100 text-gray-600',
 }
 
-/** Elements that block writing (UC-9 E1/E2). */
+/** Elements that block writing. */
 export const isOpenItem = (status: ElementStatus) => status === 'check' || status === 'unclassified'

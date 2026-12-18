@@ -58,7 +58,7 @@ export function classLabel(cls: string): string {
 
 /**
  * What an element is, in German: "Klappe", "Temperatur- und Feuchtesensor" (one sensor per measured
- * quantity, BR-04), "Symbol nicht erkannt" for an unclassified symbol.
+ * quantity), "Symbol nicht erkannt" for an unclassified symbol.
  */
 export function typeLabel(e: Pick<PlantElement, 'classes' | 'status'>): string {
   if (e.status === 'unclassified' || !e.classes.length) return 'Symbol nicht erkannt'

@@ -452,7 +452,7 @@ public class PlantService(
         return sent;
     }
 
-    // ---------- BACtwin (PBI 9910) ----------
+    // ---------- BACtwin ----------
 
     public async Task<BactwinView> GetBactwinAsync(Guid id, IReadOnlyCollection<BactwinPair>? pairs, CancellationToken ct)
     {

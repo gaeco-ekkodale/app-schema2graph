@@ -127,7 +127,7 @@ Regex of the data point ids (used for the drawio **and** the PDF check) and know
 
 1. **Draw the symbol in the library** `ontology/symbols/gaeco-rlt.drawio` as a stencil cell with a speaking cell id
    (`lib_WRG`), next to it a text with name and 223P class, and have it reviewed.
-2. **Keep the copies in sync**: the library copy in `testdata/g318/diagrams/` and `Client/public/mock/`.
+2. **Keep the copies in sync**: the library copies in `testdata/<plant>/diagrams/` and `Client/public/mock/` (test data, internal only).
 3. **Check the 223P class**: does it exist in `ontology/vendor/223p.ttl` (`s223:Class`)? Is it in
    `ontology/s223-selection.json`? If not: add it there, regenerate the models in `_docker/gaeco/` and grant the rights
    ([development](05-development.md#models-and-generators)).
@@ -178,10 +178,10 @@ Remove `"status": "assumption"` from the rule once the expert review confirms th
 | unit tests | `dotnet test Gaeco.Schema2Graph.sln` | all green; G318 unchanged (55 elements) |
 | vocabulary | test `ShaclAndOntologyTests` | every class/relation written exists in the published TTL files |
 | new rule covered | own small drawio in `testdata/` + test in `Server/Api.Tests/Unit/DrawioAndPdfTests.cs` | element with expected class and `rule` |
-| snapshot | `SCHEMA2GRAPH_SNAPSHOT=1 python -I tools/e2e_local.py` (fresh upload) → `testdata/g318/model.snapshot.json`, copy to `Client/public/mock/`; copy the mapping to `Client/public/mock/schema-mapping.json` | mock shows the new mapping |
+| snapshot | `SCHEMA2GRAPH_SNAPSHOT=1 python -I tools/e2e_local.py` (fresh upload) → `testdata/<plant>/model.snapshot.json`, copy to `Client/public/mock/`; copy the mapping to `Client/public/mock/schema-mapping.json` | mock shows the new mapping |
 | visual check | app → **Mapping** | symbol drawn, class correct |
 
-If the expected interpretation of G318 changes on purpose, do **not** edit `testdata/g318/expected.json` by hand;
+If the expected interpretation of G318 changes on purpose, do **not** edit `testdata/<plant>/expected.json` by hand;
 change its source (`tools/TestData/make_expected.py` and the reviewed topology) and regenerate it.
 
 ## Maintenance rules

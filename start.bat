@@ -17,8 +17,8 @@ REM Starts this app locally next to a running gaeco stack and
 REM uploads the app's models to the PlatformConfig Server, so the
 REM app works with the same models as after a package install.
 REM
-REM Expects the gaeco stack running locally (Gaeco start-all.bat)
-REM with the PlatformConfig Server in local mode.
+REM Expects the gaeco stack running locally (start-gaeco.bat in the
+REM gaeco repository) with the PlatformConfig Server in local mode.
 REM
 REM Usage:
 REM   start.bat [mode] [channel]
@@ -27,20 +27,19 @@ REM              2 = build from local source, then start
 REM              3 = build from local source only, start nothing
 REM              models  = only upload the models
 REM              nobuild = mode 1 with the tags in _docker\.env
-REM              demo    = run the app's demo seed once, see below
 REM     channel  1 = latest-dev   from the dev branch
 REM              2 = latest-test  from the test branch
 REM              3 = latest       from the main branch
 REM              4 = the tags in _docker\.env
 REM   Both arguments are optional; the script asks for whatever is
-REM   missing, as Gaeco start-all.bat does. The channel only applies
+REM   missing. The channel only applies
 REM   to mode 1. Modes 1 and 2 ask for a clean start: stop the app
 REM   and delete its data (its named volumes and its bind-mounted
 REM   folders below VOLUME_BASE_PATH). Modes 1 and 2 upload the
 REM   models after the start.
 REM   GAECO_START_PULL and GAECO_START_CLEAN, Y or N, answer the
-REM   pull and the clean-start question without asking; Gaeco
-REM   start-all.bat sets them for the apps it starts.
+REM   pull and the clean-start question without asking, e.g. for
+REM   a script that starts several apps.
 REM
 REM The app is _docker\docker-compose.yml plus
 REM _docker\docker-compose.override.yml (local ports, build from
@@ -55,18 +54,6 @@ REM _docker\manifest.yaml; gaeco stores the models with the package
 REM as owner, as an install does. PLATFORMCONFIG_URL defaults to
 REM http://localhost:5134. While the stack is still starting, the
 REM script waits up to two minutes for the server.
-REM
-REM Mode demo runs _docker\demo\seed.py once, if the app has one,
-REM in python:3.15-slim on the stack's network gaeco-local: with
-REM the helper gaeco_demo of gaeco-ext (demodata\lib) on PYTHONPATH
-REM and the packages of _docker\demo\requirements.txt, if there is
-REM one. Its environment is the app's _docker\.env and then the
-REM stack's values from GAECO_DEMO_ENV_FILE, which Gaeco
-REM start-all.bat writes; without it, Gaeco's
-REM _docker\write-demo-env.bat writes them from the central .env.
-REM GAECO_DIR is the Gaeco clone, GAECO_EXT_DIR the gaeco-ext
-REM clone, both by default next to this repository. The exit code
-REM is the seed's. Without a seed.py it prints so and exits 0.
 REM
 REM NOTE: this file must keep CRLF line endings. cmd.exe runs
 REM LF-only batch files unreliably; .gitattributes pins them.
@@ -88,7 +75,6 @@ set "CHANNEL=4"
 :nobuild_done
 if "!MODE!"=="" goto mode_given
 if /i "!MODE!"=="models" goto mode_given
-if /i "!MODE!"=="demo" goto mode_given
 if "!MODE!"=="1" goto mode_given
 if "!MODE!"=="2" goto mode_given
 if "!MODE!"=="3" goto mode_given
@@ -108,7 +94,6 @@ set "PACKAGE_ID=%PACKAGE_ID:"=%"
 echo Package     : %PACKAGE_ID%
 
 if /i "!MODE!"=="models" goto models
-if /i "!MODE!"=="demo" goto demo
 
 REM === Start the app ===
 docker info >nul 2>&1
@@ -356,7 +341,7 @@ goto upload_try
 :upload_timeout
 echo.
 echo ERROR: no answer from the PlatformConfig Server at %PLATFORMCONFIG_URL% within two minutes.
-echo        Start the gaeco stack first: Gaeco start-all.bat.
+echo        Start the gaeco stack first: start-gaeco.bat in the gaeco repository.
 type "%OUT%.err"
 goto fail
 
@@ -369,52 +354,6 @@ goto fail
 :upload_ok
 echo Models uploaded: %COUNT% file(s), owner package %PACKAGE_ID%.
 goto done
-
-REM === Demo data (mode demo) ===
-REM The seed is a python:3.15-slim container on the stack's network; see the header.
-:demo
-if exist "%DOCKER_DIR%\demo\seed.py" goto demo_found
-echo No demo data: the app has no _docker\demo\seed.py.
-exit /b 0
-:demo_found
-if not defined GAECO_EXT_DIR set "GAECO_EXT_DIR=%~dp0..\gaeco-ext"
-for %%I in ("%GAECO_EXT_DIR%") do set "GAECO_EXT_DIR=%%~fI"
-if exist "%GAECO_EXT_DIR%\demodata\lib\gaeco_demo.py" goto demo_lib_ok
-echo ERROR: no demodata\lib\gaeco_demo.py in %GAECO_EXT_DIR%.
-echo        Clone gaeco-ext next to this repository or set GAECO_EXT_DIR.
-exit /b 1
-:demo_lib_ok
-REM The environment file holds a client secret: written, never printed, deleted after the run.
-set "DEMO_ENV=%GAECO_DEMO_ENV_FILE%"
-set "DEMO_ENV_OWN="
-if defined DEMO_ENV goto demo_env_ok
-if not defined GAECO_DIR set "GAECO_DIR=%~dp0..\Gaeco"
-if exist "%GAECO_DIR%\_docker\write-demo-env.bat" goto demo_env_write
-echo ERROR: no _docker\write-demo-env.bat in %GAECO_DIR%.
-echo        Clone Gaeco next to this repository or set GAECO_DIR.
-exit /b 1
-:demo_env_write
-set "DEMO_ENV=%TEMP%\gaeco-demo-%PACKAGE_ID%-%RANDOM%.env"
-set "DEMO_ENV_OWN=Y"
-call "%GAECO_DIR%\_docker\write-demo-env.bat" "!DEMO_ENV!"
-if errorlevel 1 (
-  del /q "!DEMO_ENV!" >nul 2>&1
-  exit /b 1
-)
-:demo_env_ok
-set "APP_ENV_ARG="
-if exist "%DOCKER_DIR%\.env" set APP_ENV_ARG=--env-file "%DOCKER_DIR%\.env"
-echo Running the demo seed _docker\demo\seed.py ...
-docker run --rm --network gaeco-local !APP_ENV_ARG! --env-file "!DEMO_ENV!" -e PYTHONPATH=/demo-lib -e PYTHONDONTWRITEBYTECODE=1 -v "%DOCKER_DIR%\demo:/demo:ro" -v "%GAECO_EXT_DIR%\demodata\lib:/demo-lib:ro" -w /demo python:3.15-slim sh -c "set -e; if [ -f requirements.txt ]; then pip install --quiet --disable-pip-version-check --root-user-action=ignore -r requirements.txt; fi; exec python -u seed.py"
-set "DEMO_EXIT=!ERRORLEVEL!"
-if defined DEMO_ENV_OWN del /q "!DEMO_ENV!" >nul 2>&1
-echo.
-if "!DEMO_EXIT!"=="0" (
-  echo Demo data loaded.
-) else (
-  echo ERROR: the demo seed failed with exit code !DEMO_EXIT!. See the output above.
-)
-exit /b !DEMO_EXIT!
 
 :done
 if defined OUT del /q "%OUT%.body" "%OUT%.status" "%OUT%.err" >nul 2>&1
@@ -435,7 +374,6 @@ echo            2 = build from local source, then start
 echo            3 = build from local source only, start nothing
 echo            models = only upload the models
 echo            nobuild = mode 1 with the tags in _docker\.env
-echo            demo = run the demo seed _docker\demo\seed.py once
 echo   channel  1 = latest-dev, 2 = latest-test, 3 = latest, 4 = the tags in _docker\.env
 echo            mode 1 only
 echo   Missing arguments are asked for. Modes 1 and 2 ask for a clean start.

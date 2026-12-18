@@ -7,8 +7,9 @@ The local start with `start.bat` is in the [README](../../README.md#develop-loca
 
 - .NET 10 SDK, Node 26 (as the client image), Python 3.12+ for the tools (`pip install pdfplumber rdflib pyshacl`),
   Docker.
-- The `Gaeco.*` and `Guideline.*` packages come from the gaeco package feed (`nuget.config`). The server image gets
-  the feed as build secret `nugetconfig`: copy `_docker/nuget.config.example` to `_docker/nuget.config` (git-ignored).
+- The `Gaeco.*` packages come from the gaeco feed (GitHub Packages), which needs a GitHub token with `read:packages`:
+  copy `_docker/nuget.config.example` to `_docker/nuget.config` (git-ignored) and paste the token. The server image
+  gets it as build secret `nugetconfig`, a local restore with `dotnet restore --configfile _docker/nuget.config`.
 
 ## Server
 
@@ -28,15 +29,16 @@ Infrastructure -s Api -o Migrations`.
 cd Client
 npm ci
 npm run dev           # http://localhost:3210 against the server; .env from .env.example
-npm run dev:mock      # without a server: mock API with plant G318 from public/mock/
+npm run dev:mock      # without a server: mock API with the reference plant from public/mock/
 npm run lint && npm test -- --run && npm run build
 ```
 
-`/node-viewer?nodeId=…` plays the PluginHost's viewer bar (in mock mode node ids are `mock-G318-<key>`).
+`/node-viewer?nodeId=…` plays the PluginHost's viewer bar (in mock mode node ids are `mock-<plant>-<key>`).
 
 The mock (`src/mocks/mockApi.ts`) implements the API shapes of `src/types/index.ts` with the files in
 `Client/public/mock/` (PDF, drawio, `model.snapshot.json`, mapping, library); the build removes them from `dist/`.
-`public/mock/` holds the third-party plan G318 and is not part of the public release.
+`public/mock/` holds a third-party plan and is not part of the public repository, so `npm run dev:mock` and the
+tests that read it only run internally.
 
 ## Tests
 
@@ -46,22 +48,23 @@ The mock (`src/mocks/mockApi.ts`) implements the API shapes of `src/types/index.
 | Client | `Client/src/**/*.test.ts` | drawio parser, stencils, geometry and rotation, PDF boxes, review patches, mock flow |
 | SHACL cross-check | `python -I tools/validate_shacl.py plant.ttl [--json report.json]` | pyshacl with SHACL-AF against `ontology/vendor/223p.ttl`, about 5 minutes |
 
-`testdata/` (the reference plant G318, a third-party plan) and the tests that read it are not part of the public
-release. The expected values of G318 come from independent sources (the reviewed 223P topology, the PDF words) and
-are generated, never copied from the interpreter output:
+`testdata/` (the reference plant G318, a third-party plan), the tests that read it and the tools working on it
+(`tools/TestData/`, `tools/e2e_local.py`) are not part of the public repository. The expected values come from
+independent sources (the reviewed 223P topology, the PDF words) and are generated, never copied from the interpreter
+output:
 
 ```bash
 pip install pdfplumber
-python -I tools/TestData/make_expected.py testdata/g318/diagrams/<reviewed topology>.drawio \
-    testdata/g318/3_1_1_Lueftungsschema.pdf testdata/g318/expected.json
+python -I tools/TestData/make_expected.py testdata/<plant>/diagrams/<reviewed topology>.drawio \
+    testdata/<plant>/<schematic>.pdf testdata/<plant>/expected.json
 ```
 
 Adding a reference plant: PDF and reviewed drawio to `testdata/<plant>/`, the expected values as a table, extend
 `make_expected.py`, a test fixture like `G318Fixture`; resolve differences in the mapping ([mapping](06-mapping.md))
 or the drawing.
 
-`tools/e2e_local.py` walks the whole flow with G318 against a local stack (upload, review, location, SHACL, write,
-confirmation, BACtwin link, gaeco-mcp queries). It uses fixed local addresses and older Instance Service endpoints and
+`tools/e2e_local.py` walks the whole flow with the reference plant against a local stack (upload, review, location,
+SHACL, write, confirmation, BACtwin link, gaeco-mcp queries). It uses fixed local addresses and older Instance Service endpoints and
 is not adapted to the current platform. `SCHEMA2GRAPH_SNAPSHOT=1` writes `model.snapshot.json` for the mock.
 
 ## Models and generators

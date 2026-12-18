@@ -25,7 +25,7 @@ public sealed record BactwinUnmatched(string DataPointId, string ElementKey, str
 public sealed record BactwinMatchResult(IReadOnlyList<BactwinMatch> Matched, IReadOnlyList<BactwinUnmatched> Unmatched, int CandidateCount);
 
 /// <summary>
-/// PBI 9910 match rule: a candidate matches a data point id when its description, name or BAS ends with the id
+/// Match rule: a candidate matches a data point id when its description, name or BAS ends with the id
 /// as its own token (<c>…_L11</c>, <c>L11 …</c>), or when the user paired them manually. Several candidates:
 /// ambiguous, not matched.
 /// </summary>

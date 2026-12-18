@@ -93,7 +93,7 @@ public sealed class LabelRules
     /// <summary>Role word → kind or 223P class of the device the data point belongs to.</summary>
     public Dictionary<string, string> Roles { get; set; } = [];
 
-    /// <summary>Words that make a label a computed value (virtual property, BR-05).</summary>
+    /// <summary>Words that make a label a computed value (virtual property).</summary>
     public List<string> Virtual { get; set; } = [];
 
     public bool SensorNamePrefix { get; set; } = true;

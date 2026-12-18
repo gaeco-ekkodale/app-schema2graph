@@ -24,7 +24,7 @@
 mont:TimeseriesExternalReference a rdfs:Class, owl:Class ;
     rdfs:subClassOf s223:ExternalReference ;
     rdfs:label "Timeseries External Reference" ;
-    rdfs:comment "Reference from an s223:Property to a time series outside the graph (e.g. InfluxDB): measured values stay external (UC-9 BR-08). Carries the data point id of the schematic." .
+    rdfs:comment "Reference from an s223:Property to a time series outside the graph (e.g. InfluxDB): measured values stay external. Carries the data point id of the schematic." .
 
 mont:SchematicDocument a rdfs:Class, owl:Class ;
     rdfs:subClassOf mont:DigitalResource ;
@@ -67,7 +67,7 @@ mont:tsTags a owl:DatatypeProperty ;
 
 mont:dataPointId a owl:DatatypeProperty ;
     rdfs:label "dataPointId" ;
-    rdfs:comment "Data point id from the schematic (e.g. L11, SV1), unchanged (UC-9 BR-03); key for BACtwin and the building automation." ;
+    rdfs:comment "Data point id from the schematic (e.g. L11, SV1), unchanged; key for BACtwin and the building automation." ;
     rdfs:domain mont:TimeseriesExternalReference .
 
 mont:signalType a owl:DatatypeProperty ;

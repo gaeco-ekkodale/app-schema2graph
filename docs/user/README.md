@@ -4,8 +4,8 @@ This guide walks you through the Schema2Graph app. It is meant for modellers who
 into gaeco and for building services / building automation experts who check the result. What the input files
 must look like is described in [schematic requirements](12-schematics.md).
 
-All figures come from the running app in gaeco with the example plant **G318** (air handling unit,
-plan "Datenpunkte Lüftung"). Red circles with numbers **(1)**, **(2)** … refer to the explanations in the text.
+The examples use the plant **G318** (air handling unit, plan "Datenpunkte Lüftung"). The numbers **(1)**, **(2)** …
+in the tables refer to red circles in the screenshots of the app; the screenshots are not part of the public repository.
 The app's user interface is German; button and field names are quoted as they appear on screen, with the
 English meaning in parentheses where helpful.
 

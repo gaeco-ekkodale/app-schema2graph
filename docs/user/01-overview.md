@@ -10,7 +10,7 @@ be linked to BACtwin data points.
 
 | File | Role |
 | --- | --- |
-| **Schematic PDF** | The original source, e.g. `3_1_1_Lueftungsschema.pdf`. Stored unchanged, compared with the drawio and shown in the viewer. Must be a vector PDF (no scan). |
+| **Schematic PDF** | The original source, e.g. `ventilation-schematic.pdf`. Stored unchanged, compared with the drawio and shown in the viewer. Must be a vector PDF (no scan). |
 | **Schematic as drawio** | The same schematic, redrawn true to the original with the symbols of the library *gaeco RLT* – the way you want to see it in gaeco. It is produced from the PDF by a **separate AI process** (or drawn by hand). The app does not generate a diagram, it only reads it. Requirements: [schematic requirements](12-schematics.md#the-drawio). |
 
 **What comes out:**

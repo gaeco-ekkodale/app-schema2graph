@@ -16,7 +16,7 @@ using System.Xml.Linq;
 namespace Gaeco.Schema2Graph.Domain.Schema2Graph;
 
 /// <summary>
-/// Maps a schematic drawio (symbols of the gaeco RLT library, like gaeco:DIAG-006) to the plant model with the
+/// Maps a schematic drawio (symbols of the gaeco RLT library) to the plant model with the
 /// rules of <see cref="SchematicMapping"/> (docs/developer/06-mapping.md).
 /// Element key = drawio cell id. Optional <c>s2g_*</c> attributes of a cell override the interpretation.
 /// </summary>

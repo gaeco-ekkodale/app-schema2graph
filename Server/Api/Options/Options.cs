@@ -80,7 +80,7 @@ public class KafkaOptions
 }
 
 /// <summary>
-/// Keycloak. Issuer and metadata URL are kept apart (local-e2e FINDINGS F1): inside docker the
+/// Keycloak. Issuer and metadata URL are kept apart: inside docker the
 /// metadata/JWKS come from <c>http://keycloak-server:8080/realms/gaeco</c> while tokens carry the
 /// browser-facing issuer <c>http://localhost:9345/realms/gaeco</c>.
 /// </summary>

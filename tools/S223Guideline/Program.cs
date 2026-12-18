@@ -253,7 +253,7 @@ var guideline = new Guideline.Model.Model.Guideline
     Identifier = Uuid5("guideline|mont-s223"),
     ID = Uuid5("guideline-id|mont-s223"),
     Name = "mont - ASHRAE 223P (Schema2Graph)",
-    Description = $"ASHRAE 223P classes written by the Schema2Graph app (plant topology from HVAC schematics, UC-9). Source: {pin}.",
+    Description = $"ASHRAE 223P classes written by the Schema2Graph app (plant topology from HVAC schematics). Source: {pin}.",
     Version = "1.0",
 };
 guideline.ComplexData.Identifier = Uuid5("complexdata|mont-s223");
@@ -345,7 +345,7 @@ var extGuideline = new Guideline.Model.Model.Guideline
     Identifier = Uuid5("guideline|mont-schema2graph"),
     ID = Uuid5("guideline-id|mont-schema2graph"),
     Name = "mont - Schema2Graph extension",
-    Description = "Schema2Graph: schematic PDF and drawio as mont:DigitalResource, time series references of s223 properties (UC-9).",
+    Description = "Schema2Graph: schematic PDF and drawio as mont:DigitalResource, time series references of s223 properties.",
     Version = "1.0",
 };
 extGuideline.ComplexData.Identifier = Uuid5("complexdata|mont-schema2graph");

@@ -153,7 +153,7 @@ public class BuildingReadService(IProjectionRepository projection, IIfcFileRepos
         return current;
     }
 
-    /// <summary>The BACtwin data points linked to the building of the location or anything below it (PBI 9910).</summary>
+    /// <summary>The BACtwin data points linked to the building of the location or anything below it.</summary>
     public async Task<IReadOnlyList<BactwinCandidate>> GetBactwinCandidatesAsync(Guid useCaseId, Guid locationId, CancellationToken cancellationToken)
     {
         var root = await FindBuildingRootAsync(useCaseId, locationId, cancellationToken);
